@@ -55,7 +55,7 @@ T06 → T18;   T17 → T19;   T18 + T19 → T20 → T21
 
 ## Інфраструктура
 
-### [~] T00 — Наведення порядку в репозиторії
+### [x] T00 — Наведення порядку в репозиторії
 - **Що робимо:** додати `.idea/` і `*.tsbuildinfo` до `.gitignore`; прибрати їх з індексу
   через `git rm --cached` (`-r` для `.idea`), не видаляючи локально; закомітити `TASKS.md`
   і правку CLAUDE.md (Jest → Vitest).
@@ -64,7 +64,7 @@ T06 → T18;   T17 → T19;   T18 + T19 → T20 → T21
   і файл `tsconfig.build.tsbuildinfo` лишились на диску; `npm run build` і відкриття проєкту
   у WebStorm не змінюють `git status`.
 
-### [ ] T01 — Docker Compose з PostgreSQL
+### [~] T01 — Docker Compose з PostgreSQL
 - **Що робимо:** `docker-compose.yml` з PostgreSQL 17 (volume, healthcheck, порт з env);
   init-скрипт, що створює дві бази — `autoparts` і `autoparts_test`; `.env.example`;
   npm-скрипти `db:up`, `db:down`; розділ у README.

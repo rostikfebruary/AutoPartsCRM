@@ -31,6 +31,33 @@
 $ npm install
 ```
 
+## Database (PostgreSQL in Docker)
+
+You need Docker with Compose v2.
+
+```bash
+cp .env.example .env   # once; change the values if needed
+npm run db:up          # starts PostgreSQL 17 and waits until it is healthy
+npm run db:down        # stops it; the data stays in the `pgdata` volume
+```
+
+On the first start, with an empty volume, two databases are created:
+
+- `autoparts`, for development (`POSTGRES_DB`);
+- `autoparts_test`, for integration tests (`POSTGRES_TEST_DB`), created by
+  `docker/postgres/init/01-create-test-db.sh`.
+
+PostgreSQL listens on `localhost:${POSTGRES_PORT}` (5432 by default). Init scripts
+run only on an empty volume. To recreate both databases from scratch, run
+`docker compose down -v`, which **deletes all data**, and then `npm run db:up`.
+
+Check the state:
+
+```bash
+docker compose ps                                  # STATUS should be "healthy"
+docker compose exec db psql -U autoparts -l        # lists both databases
+```
+
 ## Compile and run the project
 
 ```bash
