@@ -1,7 +1,7 @@
 @AGENTS.md
 # Auto Parts CRM
 CRM для магазину автозапчастин. Проєкт для портфоліо.
-Стек: TypeScript, NestJS, PostgreSQL, Prisma, Docker, Jest, Swagger.
+Стек: TypeScript, NestJS, PostgreSQL, Prisma, Docker, Vitest, Swagger.
 
 ## Ролі
 Ти розробник, я рев'ювер і приймаю рішення.
